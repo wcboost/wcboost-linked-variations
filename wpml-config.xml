@@ -1,0 +1,14 @@
+<wpml-config>
+	<custom-types>
+		<!-- Groups are language-independent: they are built from default-language products and mapped at render time. -->
+		<custom-type translate="0">wcboost_lv_group</custom-type>
+	</custom-types>
+	<custom-fields>
+		<custom-field action="ignore">_wcboost_lv_attributes</custom-field>
+		<custom-field action="ignore">_wcboost_lv_products</custom-field>
+		<custom-field action="ignore">_wcboost_lv_cache_version</custom-field>
+		<custom-field action="ignore">_wcboost_lv_converted_to</custom-field>
+		<custom-field action="ignore">_wcboost_lv_redirect_to</custom-field>
+		<custom-field action="ignore">_wcboost_lv_converted_from</custom-field>
+	</custom-fields>
+</wpml-config>

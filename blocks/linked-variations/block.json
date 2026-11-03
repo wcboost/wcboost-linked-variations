@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wcboost/linked-variations",
+	"version": "1.0.0",
+	"title": "Linked Variations",
+	"category": "woocommerce",
+	"icon": "networking",
+	"description": "Shows the attribute selector that links this product to the other products in its group.",
+	"keywords": [ "linked", "variations", "swatches", "woocommerce" ],
+	"textdomain": "wcboost-linked-variations",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"productId": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"supports": {
+		"html": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "file:./index.js"
+}
