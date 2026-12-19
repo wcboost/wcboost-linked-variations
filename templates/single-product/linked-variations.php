@@ -30,16 +30,22 @@ $wrapper_class = trim( 'wcboost-linked-variations ' . $class );
 		<?php
 		$label_id = 'wcboost-lv-' . $context . '-' . $data['product_id'] . '-' . sanitize_html_class( $attribute['taxonomy'] );
 		$options  = $attribute['options'];
-		$more     = 0;
+		$hidden   = 0;
 
 		if ( $limit && count( $options ) > $limit ) {
-			$more    = count( $options ) - $limit;
+			$hidden  = count( $options ) - $limit;
 			$options = array_slice( $options, 0, $limit );
 		}
 		?>
 		<div class="wcboost-linked-variations__attribute wcboost-linked-variations__attribute--<?php echo esc_attr( $attribute['display'] ); ?>" data-attribute="<?php echo esc_attr( $attribute['taxonomy'] ); ?>">
 			<div class="wcboost-linked-variations__label<?php echo 'single' === $context ? '' : ' screen-reader-text'; ?>" id="<?php echo esc_attr( $label_id ); ?>">
-				<span class="wcboost-linked-variations__name"><?php echo esc_html( $attribute['label'] ); ?></span><?php if ( $show_label && '' !== $attribute['selected'] && 'dropdown' !== $attribute['display'] ) : ?><span class="wcboost-linked-variations__colon">:</span> <span class="wcboost-linked-variations__selected"><?php echo esc_html( $attribute['selected'] ); ?></span><?php endif; ?>
+				<?php
+				echo '<span class="wcboost-linked-variations__name">' . esc_html( $attribute['label'] ) . '</span>';
+
+				if ( $show_label && '' !== $attribute['selected'] && 'dropdown' !== $attribute['display'] ) {
+					printf( '<span class="wcboost-linked-variations__colon">:</span> <span class="wcboost-linked-variations__selected">%s</span>', esc_html( $attribute['selected'] ) );
+				}
+				?>
 			</div>
 
 			<?php if ( 'dropdown' === $attribute['display'] ) : ?>
@@ -67,11 +73,11 @@ $wrapper_class = trim( 'wcboost-linked-variations ' . $class );
 				$swatch_attribute['options'] = $options;
 				echo Variation_Swatches::render( $swatch_attribute, $product, $rel, $label_id, $link, $tooltip ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				?>
-				<?php if ( $more ) : ?>
+				<?php if ( $hidden ) : ?>
 					<a class="wcboost-linked-variations__more" href="<?php echo esc_url( $product->get_permalink() ); ?>">
 						<?php
 						/* translators: %d: number of hidden options */
-						echo esc_html( sprintf( __( '+%d', 'wcboost-linked-variations' ), $more ) );
+						echo esc_html( sprintf( __( '+%d', 'wcboost-linked-variations' ), $hidden ) );
 						?>
 						<span class="screen-reader-text"><?php esc_html_e( 'more options', 'wcboost-linked-variations' ); ?></span>
 					</a>
@@ -89,9 +95,12 @@ $wrapper_class = trim( 'wcboost-linked-variations ' . $class );
 
 							<?php if ( 'image' === $attribute['display'] ) : ?>
 								<?php
-								echo $option['image_id'] // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-									? wp_get_attachment_image( $option['image_id'], 'woocommerce_gallery_thumbnail', false, [ 'alt' => $option['term']['name'] ] )
-									: wc_placeholder_img( 'woocommerce_gallery_thumbnail', [ 'alt' => $option['term']['name'] ] );
+								// Both functions build the image tag with escaped attributes.
+								if ( $option['image_id'] ) {
+									echo wp_get_attachment_image( $option['image_id'], 'woocommerce_gallery_thumbnail', false, [ 'alt' => $option['term']['name'] ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+								} else {
+									echo wc_placeholder_img( 'woocommerce_gallery_thumbnail', [ 'alt' => $option['term']['name'] ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+								}
 								echo Frontend::tooltip( $option, $tooltip, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 								?>
 							<?php else : ?>
@@ -102,12 +111,12 @@ $wrapper_class = trim( 'wcboost-linked-variations ' . $class );
 							<?php echo 'disabled' === $option['status'] ? '</span>' : '</a>'; ?>
 						</li>
 					<?php endforeach; ?>
-					<?php if ( $more ) : ?>
+					<?php if ( $hidden ) : ?>
 						<li class="wcboost-linked-variations__item wcboost-linked-variations__item--more">
 							<a class="wcboost-linked-variations__more" href="<?php echo esc_url( $product->get_permalink() ); ?>">
 								<?php
 								/* translators: %d: number of hidden options */
-								echo esc_html( sprintf( __( '+%d', 'wcboost-linked-variations' ), $more ) );
+								echo esc_html( sprintf( __( '+%d', 'wcboost-linked-variations' ), $hidden ) );
 								?>
 								<span class="screen-reader-text"><?php esc_html_e( 'more options', 'wcboost-linked-variations' ); ?></span>
 							</a>
