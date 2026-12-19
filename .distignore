@@ -6,6 +6,10 @@
 /.phpcs.xml
 /composer.json
 /composer.lock
+/composer.ci.json
+/composer.ci.lock
+/lint.log
+/plugin-check.csv
 /vendor
 /node_modules
 /package.json

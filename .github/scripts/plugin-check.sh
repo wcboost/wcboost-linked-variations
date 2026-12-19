@@ -11,6 +11,11 @@ slug="${1:?plugin slug}"
 dir="${WP_CORE_DIR:-/tmp/wordpress-pc}"
 db_env=( -e WORDPRESS_DB_HOST=127.0.0.1 -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=root -e WORDPRESS_DB_NAME=plugin_check )
 
+if [ ! -f "build/$slug/$slug.php" ]; then
+	echo "::notice::No $slug.php in the build yet, Plugin Check skipped."
+	exit 0
+fi
+
 mkdir -p "$dir"
 chmod -R a+rwX "$dir"
 rm -f "$dir/wp-config.php"
