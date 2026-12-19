@@ -31,6 +31,7 @@ wp core install --url=http://localhost --title=Check --admin_user=admin --admin_
 [ -d "$dir/wp-content/plugins/plugin-check" ] || wp plugin install plugin-check
 wp plugin activate plugin-check
 
+rm -rf "$dir/wp-content/plugins/$slug"
 unzip -q "build/$slug.zip" -d "$dir/wp-content/plugins/"
 echo "Plugin Check $(wp plugin get plugin-check --field=version)"
 
