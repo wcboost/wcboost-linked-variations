@@ -118,8 +118,9 @@ class Attributes {
 		$i    = 2;
 
 		while ( taxonomy_exists( wc_attribute_taxonomy_name( $slug ) ) || wc_attribute_taxonomy_id_by_name( $slug ) || wc_check_if_attribute_name_is_reserved( $slug ) ) {
-			$suffix = '-' . $i++;
-			$slug   = substr( $base, 0, 28 - strlen( $suffix ) ) . $suffix;
+			$suffix = '-' . $i;
+			++$i;
+			$slug = substr( $base, 0, 28 - strlen( $suffix ) ) . $suffix;
 		}
 
 		return $slug;

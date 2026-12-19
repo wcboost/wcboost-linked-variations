@@ -58,7 +58,16 @@ class Frontend {
 		$version = WCBOOST_LINKED_VARIATIONS_VERSION;
 
 		wp_register_style( 'wcboost-linked-variations', Plugin::url( 'assets/css/frontend.css' ), [], $version );
-		wp_register_script( 'wcboost-linked-variations', Plugin::url( 'assets/js/frontend.js' ), [], $version, [ 'in_footer' => true, 'strategy' => 'defer' ] );
+		wp_register_script(
+			'wcboost-linked-variations',
+			Plugin::url( 'assets/js/frontend.js' ),
+			[],
+			$version,
+			[
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			]
+		);
 		wp_localize_script(
 			'wcboost-linked-variations',
 			'wcboostLinkedVariationsParams',
