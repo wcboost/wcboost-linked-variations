@@ -1,0 +1,128 @@
+name: CI
+
+# Runs on pull requests. Kept small to save Actions minutes:
+# PHPUnit on the lowest and highest supported versions, plus one browser test.
+# PHPCS, the full PHP matrix and Plugin Check run in release.yml.
+on:
+  pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PLUGIN_SLUG: wcboost-linked-variations
+  # "min" reads "Requires at least" and "WC requires at least" from the plugin
+  # headers. These are used only while the plugin has no such headers.
+  MIN_WP_DEFAULT: '6.6'
+  MIN_WC_DEFAULT: '9.0'
+
+# Only GitHub-owned actions and official Docker images are used, because other
+# actions don't start in this organization.
+jobs:
+  phpunit:
+    name: PHPUnit (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: PHP 7.4, lowest WP and WC
+            php: '7.4'
+            wp: min
+            wc: min
+          - name: PHP 8.4, latest WP and WC
+            php: '8.4'
+            wp: latest
+            wc: latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress_test
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=5
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Run PHPUnit
+        run: bash .github/scripts/phpunit.sh "${{ matrix.php }}" "${{ matrix.wp }}" "${{ matrix.wc }}"
+
+  e2e:
+    name: E2E (PHP 8.4, latest WP and WC)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      WP_CORE_DIR: /tmp/wordpress
+      PHP_VERSION: '8.4'
+      E2E_SETUP: tests/e2e/setup.php
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check for plugin code
+        id: plugin
+        run: |
+          if [ -f "$PLUGIN_SLUG.php" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No $PLUGIN_SLUG.php yet, browser tests skipped."
+          fi
+
+      - uses: actions/setup-node@v5
+        if: steps.plugin.outputs.found
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/e2e/package-lock.json
+
+      - name: Start WordPress
+        if: steps.plugin.outputs.found
+        run: |
+          bash .github/scripts/install-wp.sh latest latest
+          bash .github/scripts/e2e-site.sh
+
+      - name: Install Playwright
+        if: steps.plugin.outputs.found
+        working-directory: tests/e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Run Playwright
+        if: steps.plugin.outputs.found
+        working-directory: tests/e2e
+        run: npx playwright test
+
+      - name: Check PHP error log
+        if: always() && steps.plugin.outputs.found
+        run: |
+          log="$WP_CORE_DIR/wp-content/debug.log"
+          if [ ! -f "$log" ]; then
+            echo "No PHP errors logged."
+            exit 0
+          fi
+          cat "$log"
+          if grep -q "plugins/$PLUGIN_SLUG/" "$log"; then
+            echo "::error::PHP errors from $PLUGIN_SLUG in debug.log"
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v5
+        if: failure() && steps.plugin.outputs.found
+        with:
+          name: playwright-results
+          path: tests/e2e/test-results/
+          retention-days: 7

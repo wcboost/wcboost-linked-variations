@@ -1,0 +1,104 @@
+name: Release checks
+
+# Runs when a version tag is pushed (for example 1.2.0), or by hand from the
+# Actions tab. Full PHP matrix, PHPCS, and Plugin Check on the exact zip that
+# goes to wordpress.org (files listed in .distignore left out).
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+*'
+      - 'v[0-9]+.[0-9]+*'
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PLUGIN_SLUG: wcboost-linked-variations
+  PLUGIN_CHECK: 'true'
+  MIN_WP_DEFAULT: '6.6'
+  MIN_WC_DEFAULT: '9.0'
+
+jobs:
+  phpcs:
+    name: PHPCS
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      # Errors fail the job. Warnings are listed but don't fail it.
+      - name: Run PHPCS
+        run: vendor/bin/phpcs -q --runtime-set ignore_warnings_on_exit 1
+
+  phpunit:
+    name: PHPUnit (PHP ${{ matrix.php }}, WP ${{ matrix.wp }}, WC ${{ matrix.wc }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '7.4', '8.0', '8.1', '8.2', '8.3', '8.4' ]
+        wp: [ latest ]
+        wc: [ latest ]
+        include:
+          - php: '7.4'
+            wp: min
+            wc: min
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress_test
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=5
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Run PHPUnit
+        run: bash .github/scripts/phpunit.sh "${{ matrix.php }}" "${{ matrix.wp }}" "${{ matrix.wc }}"
+
+  build:
+    name: Build zip and Plugin Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: plugin_check
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=5
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build release zip
+        run: bash .github/scripts/build-zip.sh "$PLUGIN_SLUG"
+
+      # The download keeps the plugin folder at the top, ready for SVN or upload.
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ${{ env.PLUGIN_SLUG }}
+          path: |
+            build/
+            !build/*.zip
+          retention-days: 14
+
+      - name: Run Plugin Check
+        if: env.PLUGIN_CHECK == 'true'
+        run: bash .github/scripts/plugin-check.sh "$PLUGIN_SLUG"
