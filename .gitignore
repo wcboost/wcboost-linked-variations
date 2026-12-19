@@ -1,0 +1,14 @@
+/vendor/
+/composer.lock
+/node_modules/
+/tests/e2e/node_modules/
+/tests/e2e/test-results/
+/tests/e2e/playwright-report/
+/build/
+*.log
+.DS_Store
+/.phpunit.result.cache
+/plugin-check.csv
+/lint.log
+/composer.ci.json
+/composer.ci.lock

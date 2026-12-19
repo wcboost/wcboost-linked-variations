@@ -1,0 +1,20 @@
+# Development files. Leave them out of the wordpress.org release zip.
+/.git
+/.github
+/.gitignore
+/.distignore
+/.phpcs.xml
+/composer.json
+/composer.lock
+/vendor
+/node_modules
+/package.json
+/package-lock.json
+/phpunit.xml.dist
+/.phpunit.result.cache
+/tests
+/build
+/docs
+/CLAUDE.md
+/AGENTS.md
+/README.md
