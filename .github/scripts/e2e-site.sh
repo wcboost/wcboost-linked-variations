@@ -34,7 +34,14 @@ rm -rf "$plugin_dir"
 mkdir -p "$plugin_dir"
 rsync -a --exclude=.git --exclude=node_modules --exclude=/build ./ "$plugin_dir/"
 
+# The health check can pass while MySQL still runs its first-start setup without
+# networking, so also wait until PHP can connect over TCP.
 until [ "$(docker inspect -f '{{.State.Health.Status}}' e2e-db)" = healthy ]; do sleep 2; done
+for i in $(seq 1 60); do
+	php -r 'mysqli_report( MYSQLI_REPORT_OFF ); exit( @mysqli_connect( "127.0.0.1", "root", "root", "wordpress", 3307 ) ? 0 : 1 );' && break
+	[ "$i" -eq 60 ] && { echo "::error::MySQL did not accept connections"; docker logs e2e-db | tail -20; exit 1; }
+	sleep 2
+done
 
 wp() {
 	command wp --path="$dir" "$@"
