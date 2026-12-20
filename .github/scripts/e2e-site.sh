@@ -52,7 +52,9 @@ wp config create --dbname=wordpress --dbuser=root --dbpass=root --dbhost=127.0.0
 	--extra-php <<PHP
 define( 'WP_DEBUG', true );
 define( 'WP_DEBUG_LOG', '$dir/wp-content/debug.log' );
-define( 'WP_DEBUG_DISPLAY', true );
+// Show errors on the pages the browser tests load, but not in WP-CLI: there any
+// notice counts as "unexpected output" and stops plugin activation.
+define( 'WP_DEBUG_DISPLAY', ! defined( 'WP_CLI' ) );
 PHP
 
 wp core install --url=http://localhost:$port --title=E2E --admin_user=admin --admin_password=password --admin_email=admin@example.com --skip-email
