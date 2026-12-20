@@ -24,8 +24,8 @@ env:
   MIN_WP_DEFAULT: '6.6'
   MIN_WC_DEFAULT: '9.0'
 
-# Only GitHub-owned actions and official Docker images are used, because other
-# actions don't start in this organization.
+# PHP comes from shivammathur/setup-php, pinned to a release commit. It is the only
+# non-GitHub action allowed in the wcboost organization.
 jobs:
   phpunit:
     name: PHPUnit (${{ matrix.name }})
@@ -57,6 +57,15 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Set up PHP ${{ matrix.php }}
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli, pdo_sqlite, zip, gd, intl
+          ini-values: memory_limit=1G
+          coverage: none
+          tools: composer:v2, wp-cli
+
       - name: Run PHPUnit
         run: bash .github/scripts/phpunit.sh "${{ matrix.php }}" "${{ matrix.wp }}" "${{ matrix.wc }}"
 
@@ -87,6 +96,15 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: tests/e2e/package-lock.json
+
+      - name: Set up PHP 8.4
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+        with:
+          php-version: '8.4'
+          extensions: mysqli, pdo_sqlite, zip, gd, intl
+          ini-values: memory_limit=1G
+          coverage: none
+          tools: composer:v2, wp-cli
 
       - name: Start WordPress
         if: steps.plugin.outputs.found
