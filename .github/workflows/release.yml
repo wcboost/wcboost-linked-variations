@@ -5,6 +5,8 @@ name: Release checks
 # goes to wordpress.org (files listed in .distignore left out).
 on:
   push:
+    branches:
+      - claude/setup-php-release-check
     tags:
       - '[0-9]+.[0-9]+*'
       - 'v[0-9]+.[0-9]+*'
