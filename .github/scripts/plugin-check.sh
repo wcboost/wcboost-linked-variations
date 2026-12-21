@@ -3,13 +3,12 @@
 #
 # Usage: plugin-check.sh SLUG   (expects build/SLUG.zip from build-zip.sh)
 # Needs a MySQL server on 127.0.0.1:3306 (root/root) with an empty "plugin_check"
-# database, and Docker.
+# database, and the PHP and WP-CLI on the PATH (in CI: shivammathur/setup-php).
 # Errors fail the run; warnings are listed only.
 set -euo pipefail
 
 slug="${1:?plugin slug}"
 dir="${WP_CORE_DIR:-/tmp/wordpress-pc}"
-db_env=( -e WORDPRESS_DB_HOST=127.0.0.1 -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=root -e WORDPRESS_DB_NAME=plugin_check )
 
 if [ ! -f "build/$slug/$slug.php" ]; then
 	echo "::notice::No $slug.php in the build yet, Plugin Check skipped."
@@ -17,12 +16,10 @@ if [ ! -f "build/$slug/$slug.php" ]; then
 fi
 
 mkdir -p "$dir"
-chmod -R a+rwX "$dir"
 rm -f "$dir/wp-config.php"
 
 wp() {
-	docker run --rm --network host --user "${DOCKER_USER:-$(id -u):$(id -g)}" -e HOME=/tmp "${db_env[@]}" \
-		-v "$dir:/var/www/html" wordpress:cli php -d memory_limit=1G /usr/local/bin/wp "$@"
+	command wp --path="$dir" "$@"
 }
 
 [ -f "$dir/wp-includes/version.php" ] || wp core download --quiet
