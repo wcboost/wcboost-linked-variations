@@ -13,9 +13,8 @@
  * Requires Plugins: woocommerce
  * Requires PHP: 7.4
  * Requires at least: 6.3
- * Tested up to: 6.9
  * WC requires at least: 8.0
- * WC tested up to: 11.2
+ * WC tested up to: 11.4
  * License: GPLv3 or later
  *
  * @package WCBoost\LinkedVariations
