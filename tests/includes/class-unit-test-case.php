@@ -77,6 +77,13 @@ abstract class Unit_Test_Case extends \WP_UnitTestCase {
 			register_taxonomy( $taxonomy, [ 'product' ], [ 'hierarchical' => false ] );
 		}
 
+		// taxonomy_is_product_attribute() reads this list, which WooCommerce fills on init.
+		foreach ( wc_get_attribute_taxonomies() as $attribute ) {
+			if ( $attribute->attribute_name === $name ) {
+				$GLOBALS['wc_product_attributes'][ $taxonomy ] = $attribute; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			}
+		}
+
 		$ids = [];
 
 		foreach ( $terms as $term ) {

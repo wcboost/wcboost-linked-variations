@@ -133,6 +133,20 @@ class Attributes {
 	 * @param string $label    Label.
 	 */
 	protected static function maybe_register_taxonomy( $taxonomy, $label ) {
+		global $wc_product_attributes;
+
+		// taxonomy_is_product_attribute() reads this list, which WooCommerce fills on init (newer versions also when an attribute is created).
+		if ( ! isset( $wc_product_attributes[ $taxonomy ] ) ) {
+			$slug = wc_attribute_taxonomy_slug( $taxonomy );
+
+			foreach ( wc_get_attribute_taxonomies() as $attribute ) {
+				if ( $attribute->attribute_name === $slug ) {
+					$wc_product_attributes[ $taxonomy ] = $attribute;
+					break;
+				}
+			}
+		}
+
 		if ( taxonomy_exists( $taxonomy ) ) {
 			return;
 		}
