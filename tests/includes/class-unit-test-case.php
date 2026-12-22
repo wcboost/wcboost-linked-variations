@@ -60,6 +60,11 @@ abstract class Unit_Test_Case extends \WP_UnitTestCase {
 		$taxonomy = wc_attribute_taxonomy_name( $name );
 
 		if ( ! wc_attribute_taxonomy_id_by_name( $taxonomy ) ) {
+			// An earlier test may have registered the taxonomy; its attribute row was rolled back since.
+			if ( taxonomy_exists( $taxonomy ) ) {
+				unregister_taxonomy( $taxonomy );
+			}
+
 			wc_create_attribute(
 				[
 					'name' => ucfirst( $name ),

@@ -189,9 +189,8 @@ class Test_Group_Builder extends Unit_Test_Case {
 	 * Users who cannot manage product terms cannot create attributes or terms through the builder.
 	 */
 	public function test_save_respects_term_capability() {
-		$user = $this->log_in( 'shop_manager' );
-		$user->add_cap( 'manage_product_terms', false );
-		wp_set_current_user( $user->ID );
+		$this->log_in( 'shop_manager' );
+		wp_get_current_user()->add_cap( 'manage_product_terms', false );
 		$this->create_attribute( 'color', [ 'Red' ] );
 
 		$a     = $this->create_product( 'A' );
