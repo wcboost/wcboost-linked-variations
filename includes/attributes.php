@@ -135,7 +135,7 @@ class Attributes {
 	protected static function maybe_register_taxonomy( $taxonomy, $label ) {
 		global $wc_product_attributes;
 
-		// taxonomy_is_product_attribute() reads this list, which WooCommerce fills on init (newer versions also when an attribute is created).
+		// taxonomy_is_product_attribute() reads this list, which WooCommerce fills on init.
 		if ( ! isset( $wc_product_attributes[ $taxonomy ] ) ) {
 			$slug = wc_attribute_taxonomy_slug( $taxonomy );
 
