@@ -1,0 +1,863 @@
+# Copyright (C) 2026 WCBoost
+# This file is distributed under the GPLv3 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-22T17:04:38+00:00\n"
+"Project-Id-Version: WCBoost - Linked Variations 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wcboost-linked-variations\n"
+"X-Domain: wcboost-linked-variations\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: wcboost-linked-variations.php:3
+msgid "WCBoost - Linked Variations"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: wcboost-linked-variations.php:5
+msgid "https://wcboost.com/plugin/woocommerce-linked-variations/"
+msgstr ""
+
+#. Description of the plugin
+#: wcboost-linked-variations.php:4
+msgid "Link separate products together and show them on the product page as if they were variations. Set up a whole group, attributes included, from one screen."
+msgstr ""
+
+#. Author of the plugin
+#: wcboost-linked-variations.php:6
+msgid "WCBoost"
+msgstr ""
+
+#. Author URI of the plugin
+#: wcboost-linked-variations.php:8
+msgid "https://wcboost.com/"
+msgstr ""
+
+#: includes/admin/admin.php:174
+#: includes/settings.php:247
+msgid "Attributes"
+msgstr ""
+
+#: includes/admin/admin.php:175
+#: includes/admin/group-builder.php:129
+msgid "Products"
+msgstr ""
+
+#: includes/admin/admin.php:229
+#: includes/admin/admin.php:230
+msgid "Group updated."
+msgstr ""
+
+#: includes/admin/admin.php:231
+msgid "Group published. Its products now link to each other."
+msgstr ""
+
+#: includes/admin/admin.php:232
+msgid "Group saved."
+msgstr ""
+
+#: includes/admin/admin.php:233
+msgid "Group submitted."
+msgstr ""
+
+#: includes/admin/admin.php:234
+msgid "Group draft updated. Publish it to show the links on the storefront."
+msgstr ""
+
+#: includes/admin/admin.php:248
+msgid "Group name, e.g. iPhone 15 range"
+msgstr ""
+
+#: includes/admin/admin.php:260
+msgid "Groups"
+msgstr ""
+
+#: includes/admin/admin.php:261
+#: blocks/linked-variations/index.js:34
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/group-builder.php:65
+msgid "Linked products"
+msgstr ""
+
+#: includes/admin/group-builder.php:117
+msgid "Linking attributes"
+msgstr ""
+
+#: includes/admin/group-builder.php:118
+msgid "The attributes shoppers switch between, e.g. Color and Storage. Pick an existing global attribute or type a new name; it is created when you save."
+msgstr ""
+
+#: includes/admin/group-builder.php:120
+msgid "Add attribute"
+msgstr ""
+
+#: includes/admin/group-builder.php:130
+msgid "Fill in one value per attribute for each product. Values are written to the products as global attribute terms when you save, and new terms are created for you."
+msgstr ""
+
+#: includes/admin/group-builder.php:133
+msgid "Search for products to add…"
+msgstr ""
+
+#: includes/admin/group-builder.php:134
+#: includes/admin/group-builder.php:151
+msgid "Add products"
+msgstr ""
+
+#: includes/admin/group-builder.php:137
+msgid "Auto-fill empty cells"
+msgstr ""
+
+#: includes/admin/group-builder.php:140
+msgid "From product titles"
+msgstr ""
+
+#: includes/admin/group-builder.php:141
+msgid "From SKUs"
+msgstr ""
+
+#: includes/admin/group-builder.php:147
+msgid "Add from categories / tags"
+msgstr ""
+
+#: includes/admin/group-builder.php:149
+msgid "Categories…"
+msgstr ""
+
+#: includes/admin/group-builder.php:150
+msgid "Tags…"
+msgstr ""
+
+#: includes/admin/group-builder.php:153
+msgid "Adds every product that is in one of the chosen categories and has one of the chosen tags."
+msgstr ""
+
+#. translators: %s: attribute name
+#: includes/admin/group-builder.php:438
+#, php-format
+msgid "You are not allowed to create the attribute \"%s\"."
+msgstr ""
+
+#. translators: 1: attribute name, 2: error message
+#: includes/admin/group-builder.php:444
+#, php-format
+msgid "Could not create the attribute \"%1$s\": %2$s"
+msgstr ""
+
+#. translators: %s: attribute name
+#: includes/admin/group-builder.php:448
+#, php-format
+msgid "Created the global attribute \"%s\"."
+msgstr ""
+
+#. translators: %s: term name
+#: includes/admin/group-builder.php:521
+#, php-format
+msgid "You are not allowed to create the term \"%s\"."
+msgstr ""
+
+#. translators: 1: term name, 2: error message
+#: includes/admin/group-builder.php:529
+#, php-format
+msgid "Could not create \"%1$s\": %2$s"
+msgstr ""
+
+#. translators: %d: number of products
+#: includes/admin/group-builder.php:549
+#, php-format
+msgid "Updated the attributes of %d product."
+msgid_plural "Updated the attributes of %d products."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of terms
+#: includes/admin/group-builder.php:554
+#, php-format
+msgid "Created %d new attribute term."
+msgid_plural "Created %d new attribute terms."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/product-screens.php:84
+msgid "Link products"
+msgstr ""
+
+#. translators: %s: group name
+#: includes/admin/product-screens.php:142
+#, php-format
+msgid "Linked: %s"
+msgstr ""
+
+#: includes/admin/product-screens.php:155
+#: includes/settings.php:94
+#: includes/settings.php:114
+msgid "Linked variations"
+msgstr ""
+
+#: includes/admin/product-screens.php:170
+msgid "Save the product first to link it with other products."
+msgstr ""
+
+#: includes/admin/product-screens.php:183
+msgid "This product is not linked to other products."
+msgstr ""
+
+#: includes/admin/product-screens.php:187
+msgid "Create a linked group"
+msgstr ""
+
+#: includes/admin/product-screens.php:209
+msgid "Linked in"
+msgstr ""
+
+#: includes/admin/product-screens.php:211
+msgid "(no title)"
+msgstr ""
+
+#: includes/admin/product-screens.php:212
+msgid "not published"
+msgstr ""
+
+#: includes/admin/product-screens.php:215
+#: assets/js/admin-builder.js:767
+msgid "Product"
+msgstr ""
+
+#: includes/admin/product-screens.php:251
+msgid "Edit group"
+msgstr ""
+
+#: includes/admin/product-screens.php:253
+msgid "Remove this product from the group? Its attributes are kept."
+msgstr ""
+
+#: includes/admin/product-screens.php:254
+msgid "Remove from group"
+msgstr ""
+
+#: includes/admin/product-screens.php:264
+msgid "Convert to linked products"
+msgstr ""
+
+#: includes/admin/product-screens.php:265
+msgid "Creates one simple product per variation (price, stock, SKU, image and dimensions included), links them in a new group, and sets this variable product to draft. Its URL redirects to the matching new product."
+msgstr ""
+
+#. translators: %d: number of variations
+#: includes/admin/product-screens.php:280
+#, php-format
+msgid "Create %d linked product from this variation and set this product to draft?"
+msgid_plural "Create %d linked products from the variations and set this product to draft?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/product-screens.php:284
+msgid "Convert variations"
+msgstr ""
+
+#: includes/admin/product-screens.php:299
+msgid "Sorry, you are not allowed to edit this group."
+msgstr ""
+
+#. translators: %s: group name
+#: includes/admin/product-screens.php:308
+#, php-format
+msgid "Removed from the group \"%s\"."
+msgstr ""
+
+#: includes/admin/product-screens.php:325
+msgid "Sorry, you are not allowed to convert this product."
+msgstr ""
+
+#. translators: %d: number of products
+#: includes/admin/product-screens.php:343
+#, php-format
+msgid "Created %d linked product. The variable product was set to draft and its URL now redirects here."
+msgid_plural "Created %d linked products. The variable product was set to draft and its URL now redirects to the matching product."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/validator.php:31
+msgid "Add at least one linking attribute."
+msgstr ""
+
+#: includes/admin/validator.php:35
+msgid "A group needs at least two products to show anything on the storefront."
+msgstr ""
+
+#. translators: 1: product name, 2: group name
+#: includes/admin/validator.php:56
+#, php-format
+msgid "\"%1$s\" already belongs to the group \"%2$s\" and was not added."
+msgstr ""
+
+#. translators: 1: product name, 2: attribute name
+#: includes/admin/validator.php:72
+#, php-format
+msgid "\"%1$s\" uses \"%2$s\" for its own variations, so it was not changed."
+msgstr ""
+
+#. translators: 1: product name, 2: attribute names
+#: includes/admin/validator.php:81
+#, php-format
+msgid "\"%1$s\" has no value for %2$s, so it cannot be reached from that attribute."
+msgstr ""
+
+#. translators: 1: product name, 2: product name
+#: includes/admin/validator.php:92
+#, php-format
+msgid "\"%1$s\" has the same values as \"%2$s\"; only one of them can be reached."
+msgstr ""
+
+#: includes/attributes.php:66
+msgid "Attribute name is empty."
+msgstr ""
+
+#: includes/attributes.php:167
+msgid "Term name is empty."
+msgstr ""
+
+#: includes/compatibility/csv.php:82
+msgid "Linked variations group"
+msgstr ""
+
+#: includes/compatibility/csv.php:83
+msgid "Linked variations attributes"
+msgstr ""
+
+#: includes/converter.php:62
+msgid "Only variable products can be converted."
+msgstr ""
+
+#: includes/converter.php:66
+msgid "Remove the product from its linked group first."
+msgstr ""
+
+#. translators: %s: group name
+#: includes/converter.php:74
+#, php-format
+msgid "Already converted into the group \"%s\". Delete that group to convert again."
+msgstr ""
+
+#: includes/converter.php:82
+msgid "This product has no variations."
+msgstr ""
+
+#. translators: %d: maximum number of variations
+#: includes/converter.php:87
+#, php-format
+msgid "Products with more than %d variations cannot be converted in one go."
+msgstr ""
+
+#: includes/converter.php:142
+msgid "This product has no attributes used for variations."
+msgstr ""
+
+#. translators: 1: variation ID, 2: attribute name
+#: includes/converter.php:171
+#, php-format
+msgid "Variation #%1$d was skipped: it is set to \"Any %2$s\"."
+msgstr ""
+
+#. translators: 1: variation ID, 2: error
+#: includes/converter.php:182
+#: includes/converter.php:201
+#, php-format
+msgid "Variation #%1$d was skipped: %2$s"
+msgstr ""
+
+#: includes/converter.php:217
+msgid "Fewer than two variations could be converted, so nothing was changed."
+msgstr ""
+
+#: includes/converter.php:279
+msgid "unknown attribute term."
+msgstr ""
+
+#. translators: 1: product name, 2: attribute values
+#: includes/converter.php:325
+#, php-format
+msgctxt "converted product name"
+msgid "%1$s - %2$s"
+msgstr ""
+
+#: includes/converter.php:410
+msgid "the product could not be saved."
+msgstr ""
+
+#: includes/frontend.php:77
+msgid "Close"
+msgstr ""
+
+#: includes/frontend.php:78
+msgid "Loading…"
+msgstr ""
+
+#: includes/frontend.php:79
+msgid "Could not load the product. Opening its page instead…"
+msgstr ""
+
+#: includes/frontend.php:433
+msgid "Unavailable"
+msgstr ""
+
+#: includes/group.php:89
+msgid "Auto"
+msgstr ""
+
+#: includes/group.php:90
+msgid "Buttons"
+msgstr ""
+
+#: includes/group.php:91
+msgid "Dropdown"
+msgstr ""
+
+#: includes/group.php:92
+msgid "Product image"
+msgstr ""
+
+#: includes/group.php:96
+msgid "Attribute swatches (WCBoost Variation Swatches)"
+msgstr ""
+
+#: includes/post-type.php:62
+#: includes/post-type.php:64
+#: includes/post-type.php:72
+#: blocks/linked-variations/index.js:14
+msgid "Linked Variations"
+msgstr ""
+
+#: includes/post-type.php:63
+msgid "Linked Variations Group"
+msgstr ""
+
+#: includes/post-type.php:65
+msgid "Add group"
+msgstr ""
+
+#: includes/post-type.php:66
+msgid "Add linked variations group"
+msgstr ""
+
+#: includes/post-type.php:67
+msgid "Edit linked variations group"
+msgstr ""
+
+#: includes/post-type.php:68
+msgid "New group"
+msgstr ""
+
+#: includes/post-type.php:69
+msgid "Search groups"
+msgstr ""
+
+#: includes/post-type.php:70
+msgid "No groups found"
+msgstr ""
+
+#: includes/post-type.php:71
+msgid "No groups found in trash"
+msgstr ""
+
+#. translators: %s: link to the groups screen
+#: includes/settings.php:118
+#, php-format
+msgid "Display settings for linked products. Manage groups in <a href=\"%s\">Products &rsaquo; Linked Variations</a>."
+msgstr ""
+
+#: includes/settings.php:124
+#: includes/settings.php:234
+msgid "Position"
+msgstr ""
+
+#: includes/settings.php:125
+msgid "Where the selector appears on the product page. Use the shortcode [wcboost_linked_variations] or the \"Linked Variations\" block for custom placement."
+msgstr ""
+
+#: includes/settings.php:132
+msgid "Before the title"
+msgstr ""
+
+#: includes/settings.php:133
+msgid "After the title"
+msgstr ""
+
+#: includes/settings.php:134
+msgid "After the price"
+msgstr ""
+
+#: includes/settings.php:135
+msgid "Before the add to cart button"
+msgstr ""
+
+#: includes/settings.php:136
+#: includes/settings.php:242
+msgid "After the add to cart button"
+msgstr ""
+
+#: includes/settings.php:137
+msgid "After the product meta"
+msgstr ""
+
+#: includes/settings.php:138
+msgid "Manual (shortcode or block only)"
+msgstr ""
+
+#: includes/settings.php:142
+msgid "Missing combinations"
+msgstr ""
+
+#: includes/settings.php:143
+msgid "What to do with an option when no product matches it together with the current selection of the other attributes."
+msgstr ""
+
+#: includes/settings.php:150
+msgid "Link to the closest matching product"
+msgstr ""
+
+#: includes/settings.php:151
+msgid "Show the option as unavailable"
+msgstr ""
+
+#: includes/settings.php:152
+msgid "Hide the option"
+msgstr ""
+
+#: includes/settings.php:156
+msgid "Selected value"
+msgstr ""
+
+#: includes/settings.php:157
+msgid "Show the selected value next to the attribute name"
+msgstr ""
+
+#: includes/settings.php:163
+msgid "Exclude products"
+msgstr ""
+
+#: includes/settings.php:164
+msgid "Hidden products (catalog visibility \"Hidden\" or password protected)"
+msgstr ""
+
+#: includes/settings.php:171
+msgid "Out of stock products"
+msgstr ""
+
+#: includes/settings.php:178
+msgid "Products that cannot be purchased"
+msgstr ""
+
+#: includes/settings.php:185
+msgid "Open links in"
+msgstr ""
+
+#: includes/settings.php:191
+msgid "The same tab"
+msgstr ""
+
+#: includes/settings.php:192
+msgid "A new tab"
+msgstr ""
+
+#: includes/settings.php:196
+msgid "Tooltip"
+msgstr ""
+
+#: includes/settings.php:197
+msgid "Show the linked product's name, price and stock when hovering an option"
+msgstr ""
+
+#: includes/settings.php:203
+msgid "Nofollow links"
+msgstr ""
+
+#: includes/settings.php:204
+msgid "Add rel=\"nofollow\" to links between linked products"
+msgstr ""
+
+#: includes/settings.php:213
+msgid "Swatches"
+msgstr ""
+
+#: includes/settings.php:214
+msgid "Use WCBoost Variation Swatches styles for attributes set to \"Auto\""
+msgstr ""
+
+#: includes/settings.php:227
+msgid "Shop pages"
+msgstr ""
+
+#: includes/settings.php:229
+msgid "Show linked options on product cards in the shop, categories, search results and product blocks."
+msgstr ""
+
+#: includes/settings.php:240
+msgid "Do not show on product cards"
+msgstr ""
+
+#: includes/settings.php:241
+msgid "Below the price"
+msgstr ""
+
+#: includes/settings.php:253
+msgid "First linking attribute only"
+msgstr ""
+
+#: includes/settings.php:254
+msgid "All linking attributes"
+msgstr ""
+
+#: includes/settings.php:259
+msgid "Options per attribute"
+msgstr ""
+
+#: includes/settings.php:260
+msgid "Extra options are replaced by a \"+N\" link to the product. 0 shows all."
+msgstr ""
+
+#: includes/settings.php:273
+msgid "Clicking an option"
+msgstr ""
+
+#: includes/settings.php:279
+msgid "Opens the product in the same tab"
+msgstr ""
+
+#: includes/settings.php:280
+msgid "Opens the product in a new tab"
+msgstr ""
+
+#: includes/settings.php:281
+msgid "Opens a quick view"
+msgstr ""
+
+#: templates/quick-view.php:48
+msgid "View full details"
+msgstr ""
+
+#: templates/single-product/linked-variations.php:54
+msgid "Choose an option"
+msgstr ""
+
+#. translators: %d: number of hidden options
+#: templates/single-product/linked-variations.php:80
+#: templates/single-product/linked-variations.php:119
+#, php-format
+msgid "+%d"
+msgstr ""
+
+#: templates/single-product/linked-variations.php:82
+#: templates/single-product/linked-variations.php:121
+msgid "more options"
+msgstr ""
+
+#: wcboost-linked-variations.php:47
+msgid "WCBoost - Linked Variations requires WooCommerce to be installed and active."
+msgstr ""
+
+#: assets/js/admin-builder.js:188
+msgid "Attributes these products share were added as linking attributes. Check them before saving."
+msgstr ""
+
+#: assets/js/admin-builder.js:297
+msgid "No new products found."
+msgstr ""
+
+#. translators: 1: products added, 2: matching products, 3: maximum products in a group
+#: assets/js/admin-builder.js:300
+#, js-format
+msgid "Added %1$d of %2$d matching products (a group holds up to %3$d)."
+msgstr ""
+
+#. translators: %d: number of products
+#: assets/js/admin-builder.js:303
+#, js-format
+msgid "Added %d products."
+msgstr ""
+
+#. translators: %d: number of cells
+#: assets/js/admin-builder.js:349
+#, js-format
+msgid "Filled %d cells. Review them before saving."
+msgstr ""
+
+#: assets/js/admin-builder.js:351
+msgid "Nothing to fill: no values could be matched."
+msgstr ""
+
+#: assets/js/admin-builder.js:364
+msgid "Some problems are still flagged in the grid. Save anyway?"
+msgstr ""
+
+#. translators: %s: attribute name
+#: assets/js/admin-builder.js:613
+#, js-format
+msgid "The attribute %s is used twice."
+msgstr ""
+
+#. translators: %s: attribute name
+#: assets/js/admin-builder.js:620
+#, js-format
+msgid "\"%s\" does not exist and you are not allowed to create attributes."
+msgstr ""
+
+#: assets/js/admin-builder.js:625
+msgid "Add at least two products."
+msgstr ""
+
+#. translators: 1: product name, 2: group name
+#: assets/js/admin-builder.js:635
+#, js-format
+msgid "%1$s already belongs to the group \"%2$s\". Remove it there first."
+msgstr ""
+
+#. translators: %s: product name
+#: assets/js/admin-builder.js:641
+#, js-format
+msgid "You cannot edit %s; its values will not be saved."
+msgstr ""
+
+#. translators: 1: product name, 2: attribute name
+#: assets/js/admin-builder.js:652
+#, js-format
+msgid "%1$s uses %2$s for its own variations; that cell will not be changed."
+msgstr ""
+
+#. translators: 1: product name, 2: attribute name, 3: current values
+#: assets/js/admin-builder.js:656
+#, js-format
+msgid "%1$s currently has several %2$s values (%3$s). Only the value in the grid will be kept."
+msgstr ""
+
+#. translators: 1: product name, 2: attribute name
+#: assets/js/admin-builder.js:663
+#, js-format
+msgid "%1$s: no value for %2$s."
+msgstr ""
+
+#. translators: 1: product name, 2: product name
+#: assets/js/admin-builder.js:689
+#, js-format
+msgid "%1$s and %2$s have the same values; only one of them can be reached."
+msgstr ""
+
+#. translators: %d: number of terms
+#: assets/js/admin-builder.js:697
+#, js-format
+msgid "%d new terms will be created on save."
+msgstr ""
+
+#: assets/js/admin-builder.js:747
+#: assets/js/admin-builder.js:776
+msgid "Drag to reorder"
+msgstr ""
+
+#: assets/js/admin-builder.js:748
+msgid "Attribute, e.g. Color"
+msgstr ""
+
+#: assets/js/admin-builder.js:748
+msgid "Attribute name"
+msgstr ""
+
+#: assets/js/admin-builder.js:749
+msgid "New"
+msgstr ""
+
+#: assets/js/admin-builder.js:750
+msgid "Display"
+msgstr ""
+
+#: assets/js/admin-builder.js:751
+#: assets/js/admin-builder.js:781
+msgid "Remove"
+msgstr ""
+
+#: assets/js/admin-builder.js:761
+msgid "No products yet. Search above to add the products you want to link."
+msgstr ""
+
+#: assets/js/admin-builder.js:785
+msgid "Add a linking attribute to start filling the grid."
+msgstr ""
+
+#. translators: %s: SKU
+#: assets/js/admin-builder.js:819
+#, js-format
+msgid "SKU: %s"
+msgstr ""
+
+#: assets/js/admin-builder.js:825
+msgid "Not published"
+msgstr ""
+
+#. translators: %s: group name
+#: assets/js/admin-builder.js:830
+#, js-format
+msgid "Already in the group \"%s\""
+msgstr ""
+
+#. translators: %s: current attribute values
+#: assets/js/admin-builder.js:852
+#, js-format
+msgid "Current: %s"
+msgstr ""
+
+#: assets/js/admin-builder.js:894
+msgid "Everything looks good."
+msgstr ""
+
+#: assets/js/admin-builder.js:899
+msgid "Check before saving"
+msgstr ""
+
+#: blocks/linked-variations/index.js:15
+msgid "The attribute selector of linked products appears here on product pages that belong to a group."
+msgstr ""
+
+#: blocks/linked-variations/index.js:36
+msgid "Product ID"
+msgstr ""
+
+#: blocks/linked-variations/index.js:37
+msgid "Leave empty to use the current product."
+msgstr ""
+
+#: blocks/linked-variations/block.json
+msgctxt "block title"
+msgid "Linked Variations"
+msgstr ""
+
+#: blocks/linked-variations/block.json
+msgctxt "block description"
+msgid "Shows the attribute selector that links this product to the other products in its group."
+msgstr ""
+
+#: blocks/linked-variations/block.json
+msgctxt "block keyword"
+msgid "linked"
+msgstr ""
+
+#: blocks/linked-variations/block.json
+msgctxt "block keyword"
+msgid "variations"
+msgstr ""
+
+#: blocks/linked-variations/block.json
+msgctxt "block keyword"
+msgid "swatches"
+msgstr ""
+
+#: blocks/linked-variations/block.json
+msgctxt "block keyword"
+msgid "woocommerce"
+msgstr ""

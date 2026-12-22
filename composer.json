@@ -23,6 +23,7 @@
 	"scripts": {
 		"lint": "phpcs",
 		"lint:fix": "phpcbf",
-		"test": "phpunit"
+		"test": "phpunit",
+		"make-pot": "wp i18n make-pot . languages/wcboost-linked-variations.pot --slug=wcboost-linked-variations --domain=wcboost-linked-variations --exclude=tests,vendor,node_modules,build,.github"
 	}
 }
