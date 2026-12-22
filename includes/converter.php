@@ -211,7 +211,7 @@ class Converter {
 
 		if ( count( $product_ids ) < 2 ) {
 			foreach ( $product_ids as $new_id ) {
-				wp_delete_post( $new_id, true );
+				self::undo_product( $new_id );
 			}
 
 			return new \WP_Error( 'too_few', __( 'Fewer than two variations could be converted, so nothing was changed.', 'wcboost-linked-variations' ) . ' ' . implode( ' ', $skipped ) );
@@ -408,6 +408,31 @@ class Converter {
 		$new_id  = $product->save();
 
 		return $new_id ? $new_id : new \WP_Error( 'save_failed', __( 'the product could not be saved.', 'wcboost-linked-variations' ) );
+	}
+
+	/**
+	 * Delete a product created by a conversion that was rolled back, and give
+	 * its SKU and GTIN back to the variation it came from.
+	 *
+	 * @param int $product_id Product created by create_product().
+	 */
+	protected static function undo_product( $product_id ) {
+		$product   = wc_get_product( $product_id );
+		$variation = $product ? wc_get_product( absint( $product->get_meta( self::META_CONVERTED_FROM ) ) ) : null;
+		$sku       = $product ? $product->get_sku( 'edit' ) : '';
+		$gtin      = $product && method_exists( $product, 'get_global_unique_id' ) ? $product->get_global_unique_id( 'edit' ) : '';
+
+		wp_delete_post( $product_id, true );
+
+		if ( $variation instanceof \WC_Product_Variation && ( $sku || $gtin ) ) {
+			$variation->set_props(
+				[
+					'sku'              => $sku,
+					'global_unique_id' => $gtin,
+				]
+			);
+			$variation->save();
+		}
 	}
 
 	/**
