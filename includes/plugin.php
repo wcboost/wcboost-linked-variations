@@ -60,6 +60,7 @@ final class Plugin {
 		require_once __DIR__ . '/quick-view.php';
 		require_once __DIR__ . '/converter.php';
 		require_once __DIR__ . '/block.php';
+		require_once __DIR__ . '/tools.php';
 		require_once __DIR__ . '/compatibility/variation-swatches.php';
 		require_once __DIR__ . '/compatibility/wpml.php';
 		require_once __DIR__ . '/compatibility/csv.php';
@@ -87,6 +88,7 @@ final class Plugin {
 		Quick_View::instance();
 		Converter::instance();
 		Block::instance();
+		Tools::instance();
 		Compatibility\WPML::instance();
 		Compatibility\CSV::instance();
 
