@@ -228,6 +228,10 @@ class Converter {
 		);
 
 		if ( is_wp_error( $group_id ) ) {
+			foreach ( $product_ids as $new_id ) {
+				self::undo_product( $new_id );
+			}
+
 			return $group_id;
 		}
 
@@ -366,15 +370,7 @@ class Converter {
 
 		// set_props() collects invalid values instead of throwing; give the identifiers back and stop.
 		if ( is_wp_error( $result ) ) {
-			if ( $sku || $gtin ) {
-				$variation->set_props(
-					[
-						'sku'              => $sku,
-						'global_unique_id' => $gtin,
-					]
-				);
-				$variation->save();
-			}
+			self::restore_identifiers( $variation, $sku, $gtin );
 
 			return $result;
 		}
@@ -407,7 +403,13 @@ class Converter {
 		$product = apply_filters( 'wcboost_linked_variations_converted_product', $product, $variation, $parent );
 		$new_id  = $product->save();
 
-		return $new_id ? $new_id : new \WP_Error( 'save_failed', __( 'the product could not be saved.', 'wcboost-linked-variations' ) );
+		if ( ! $new_id ) {
+			self::restore_identifiers( $variation, $sku, $gtin );
+
+			return new \WP_Error( 'save_failed', __( 'the product could not be saved.', 'wcboost-linked-variations' ) );
+		}
+
+		return $new_id;
 	}
 
 	/**
@@ -424,15 +426,30 @@ class Converter {
 
 		wp_delete_post( $product_id, true );
 
-		if ( $variation instanceof \WC_Product_Variation && ( $sku || $gtin ) ) {
-			$variation->set_props(
-				[
-					'sku'              => $sku,
-					'global_unique_id' => $gtin,
-				]
-			);
-			$variation->save();
+		if ( $variation instanceof \WC_Product_Variation ) {
+			self::restore_identifiers( $variation, $sku, $gtin );
 		}
+	}
+
+	/**
+	 * Give a variation its SKU and GTIN back.
+	 *
+	 * @param \WC_Product_Variation $variation Variation.
+	 * @param string                $sku       SKU.
+	 * @param string                $gtin      GTIN.
+	 */
+	protected static function restore_identifiers( $variation, $sku, $gtin ) {
+		if ( ! $sku && ! $gtin ) {
+			return;
+		}
+
+		$variation->set_props(
+			[
+				'sku'              => $sku,
+				'global_unique_id' => $gtin,
+			]
+		);
+		$variation->save();
 	}
 
 	/**

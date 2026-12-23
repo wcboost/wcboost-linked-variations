@@ -130,6 +130,44 @@ class Test_Converter extends Unit_Test_Case {
 	}
 
 	/**
+	 * When the group cannot be created, the new products are removed and SKUs and GTINs go back.
+	 */
+	public function test_failed_group_changes_nothing() {
+		$parent_id    = $this->create_variable_product(
+			[
+				's' => '10',
+				'm' => '12',
+			]
+		);
+		$variation_id = wc_get_product( $parent_id )->get_children()[0];
+		$variation    = wc_get_product( $variation_id );
+		$has_gtin     = method_exists( $variation, 'set_global_unique_id' );
+		$sku          = $variation->get_sku();
+
+		if ( $has_gtin ) {
+			$variation->set_global_unique_id( '4006381333931' );
+			$variation->save();
+		}
+
+		$before = wp_count_posts( 'product' )->publish;
+		$refuse = function ( $maybe_empty, $postarr ) {
+			return 'wcboost_lv_group' === $postarr['post_type'] ? true : $maybe_empty;
+		};
+
+		add_filter( 'wp_insert_post_empty_content', $refuse, 10, 2 );
+		$result = Converter::convert( $parent_id );
+		remove_filter( 'wp_insert_post_empty_content', $refuse, 10 );
+
+		$this->assertWPError( $result );
+		$this->assertSame( $before, wp_count_posts( 'product' )->publish );
+		$this->assertSame( $sku, wc_get_product( $variation_id )->get_sku() );
+
+		if ( $has_gtin ) {
+			$this->assertSame( '4006381333931', wc_get_product( $variation_id )->get_global_unique_id() );
+		}
+	}
+
+	/**
 	 * Simple products cannot be converted.
 	 */
 	public function test_simple_product_cannot_be_converted() {
