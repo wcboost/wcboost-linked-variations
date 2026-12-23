@@ -155,4 +155,41 @@ class Test_Tools extends Unit_Test_Case {
 
 		$this->assertSame( $group->get_id(), Store::get_group_id( $a ) );
 	}
+
+	/**
+	 * Imported groups follow their products to the new IDs, also when these come in a later file.
+	 */
+	public function test_import_maps_product_ids() {
+		$unrelated_a = $this->create_product( 'Unrelated A' );
+		$unrelated_b = $this->create_product( 'Unrelated B' );
+		$existing    = $this->create_product( 'Already here' );
+		$new         = $this->create_product( 'Imported' );
+
+		// In the file, the group's products have the IDs of the unrelated products.
+		$group = $this->create_group( [ $unrelated_a, $unrelated_b ] );
+		$tools = new Tools();
+
+		$tools->on_import_post( $group->get_id(), 1, [ 'post_type' => 'wcboost_lv_group' ] );
+		$tools->on_import_post( $new, $unrelated_a, [ 'post_type' => 'product' ] );
+		$tools->on_import_end();
+
+		$this->assertSame( [ $new, $unrelated_b ], $group->get_product_ids() );
+
+		// Second file, in the same request.
+		$this->assertSame(
+			$existing,
+			$tools->on_import_existing_post(
+				$existing,
+				[
+					'post_id'   => $unrelated_b,
+					'post_type' => 'product',
+				]
+			)
+		);
+		$tools->on_import_end();
+
+		$this->assertSame( [ $new, $existing ], $group->get_product_ids() );
+		$this->assertSame( [ $new, $existing ], Store::get_product_ids( $group->get_id() ) );
+		$this->assertSame( 0, Store::get_group_id( $unrelated_a ) );
+	}
 }
