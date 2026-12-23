@@ -60,6 +60,11 @@ abstract class Unit_Test_Case extends \WP_UnitTestCase {
 		$taxonomy = wc_attribute_taxonomy_name( $name );
 
 		if ( ! wc_attribute_taxonomy_id_by_name( $taxonomy ) ) {
+			// An earlier test may have registered the taxonomy; its attribute row was rolled back since.
+			if ( taxonomy_exists( $taxonomy ) ) {
+				unregister_taxonomy( $taxonomy );
+			}
+
 			wc_create_attribute(
 				[
 					'name' => ucfirst( $name ),
@@ -70,6 +75,13 @@ abstract class Unit_Test_Case extends \WP_UnitTestCase {
 
 		if ( ! taxonomy_exists( $taxonomy ) ) {
 			register_taxonomy( $taxonomy, [ 'product' ], [ 'hierarchical' => false ] );
+		}
+
+		// taxonomy_is_product_attribute() reads this list, which WooCommerce fills on init.
+		foreach ( wc_get_attribute_taxonomies() as $attribute ) {
+			if ( $attribute->attribute_name === $name ) {
+				$GLOBALS['wc_product_attributes'][ $taxonomy ] = $attribute; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+			}
 		}
 
 		$ids = [];
