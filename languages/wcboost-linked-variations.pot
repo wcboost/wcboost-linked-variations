@@ -2,40 +2,40 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-22T17:04:38+00:00\n"
 "Project-Id-Version: WCBoost - Linked Variations 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wcboost-linked-variations\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-23T13:56:03+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wcboost-linked-variations\n"
-"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: wcboost-linked-variations.php:3
+#: wcboost-linked-variations.php
 msgid "WCBoost - Linked Variations"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: wcboost-linked-variations.php:5
+#: wcboost-linked-variations.php
 msgid "https://wcboost.com/plugin/woocommerce-linked-variations/"
 msgstr ""
 
 #. Description of the plugin
-#: wcboost-linked-variations.php:4
+#: wcboost-linked-variations.php
 msgid "Link separate products together and show them on the product page as if they were variations. Set up a whole group, attributes included, from one screen."
 msgstr ""
 
 #. Author of the plugin
-#: wcboost-linked-variations.php:6
+#: wcboost-linked-variations.php
 msgid "WCBoost"
 msgstr ""
 
 #. Author URI of the plugin
-#: wcboost-linked-variations.php:8
+#: wcboost-linked-variations.php
 msgid "https://wcboost.com/"
 msgstr ""
 
@@ -321,7 +321,7 @@ msgstr ""
 msgid "Attribute name is empty."
 msgstr ""
 
-#: includes/attributes.php:167
+#: includes/attributes.php:181
 msgid "Term name is empty."
 msgstr ""
 
@@ -378,18 +378,18 @@ msgstr ""
 msgid "Fewer than two variations could be converted, so nothing was changed."
 msgstr ""
 
-#: includes/converter.php:279
+#: includes/converter.php:283
 msgid "unknown attribute term."
 msgstr ""
 
 #. translators: 1: product name, 2: attribute values
-#: includes/converter.php:325
+#: includes/converter.php:329
 #, php-format
 msgctxt "converted product name"
 msgid "%1$s - %2$s"
 msgstr ""
 
-#: includes/converter.php:410
+#: includes/converter.php:409
 msgid "the product could not be saved."
 msgstr ""
 
@@ -640,6 +640,30 @@ msgstr ""
 msgid "Opens a quick view"
 msgstr ""
 
+#: includes/tools.php:75
+msgid "Rebuild linked variations index"
+msgstr ""
+
+#: includes/tools.php:76
+msgid "Rebuild index"
+msgstr ""
+
+#: includes/tools.php:77
+msgid "Rebuild the list of which product belongs to which linked variations group from the saved groups. Use it after moving the site or importing groups, or when the selector no longer shows on product pages."
+msgstr ""
+
+#. translators: 1: number of groups, 2: number of products
+#: includes/tools.php:93
+#, php-format
+msgid "Linked variations index rebuilt: %1$d groups, %2$d products."
+msgstr ""
+
+#. translators: %s: comma-separated product IDs
+#: includes/tools.php:101
+#, php-format
+msgid "These products are listed in more than one group and were kept in the oldest one: %s."
+msgstr ""
+
 #: templates/quick-view.php:48
 msgid "View full details"
 msgstr ""
@@ -660,7 +684,7 @@ msgstr ""
 msgid "more options"
 msgstr ""
 
-#: wcboost-linked-variations.php:47
+#: wcboost-linked-variations.php:48
 msgid "WCBoost - Linked Variations requires WooCommerce to be installed and active."
 msgstr ""
 
