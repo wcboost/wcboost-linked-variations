@@ -7,6 +7,7 @@
 
 namespace WCBoost\LinkedVariations\Tests;
 
+use WCBoost\LinkedVariations\Converter;
 use WCBoost\LinkedVariations\Install;
 use WCBoost\LinkedVariations\Store;
 use WCBoost\LinkedVariations\Tools;
@@ -170,6 +171,7 @@ class Test_Tools extends Unit_Test_Case {
 		$tools = new Tools();
 
 		$tools->on_import_post( $group->get_id(), 1, [ 'post_type' => 'wcboost_lv_group' ] );
+		$tools->on_import_post_meta( $group->get_id(), '_wcboost_lv_products', [ $unrelated_a, $unrelated_b ] );
 		$tools->on_import_post( $new, $unrelated_a, [ 'post_type' => 'product' ] );
 		$tools->on_import_end();
 
@@ -191,5 +193,37 @@ class Test_Tools extends Unit_Test_Case {
 		$this->assertSame( [ $new, $existing ], $group->get_product_ids() );
 		$this->assertSame( [ $new, $existing ], Store::get_product_ids( $group->get_id() ) );
 		$this->assertSame( 0, Store::get_group_id( $unrelated_a ) );
+	}
+
+	/**
+	 * A converted product redirects to the imported product; one already on this site is not changed.
+	 */
+	public function test_import_maps_converted_products() {
+		$unrelated = $this->create_product( 'Unrelated' );
+		$parent    = $this->create_product( 'Converted' );
+		$target    = $this->create_product( 'Target' );
+		$local     = $this->create_product( 'Already here' );
+		$group     = $this->create_group( [ $target ] );
+		$tools     = new Tools();
+
+		foreach ( [ $parent, $local ] as $product_id ) {
+			update_post_meta( $product_id, Converter::META_REDIRECT_TO, $unrelated );
+			update_post_meta( $product_id, Converter::META_CONVERTED_TO, 900001 );
+		}
+
+		$tools->on_import_post( $parent, 900002, [ 'post_type' => 'product' ] );
+
+		foreach ( [ $parent, $local ] as $product_id ) {
+			$tools->on_import_post_meta( $product_id, Converter::META_REDIRECT_TO, (string) $unrelated );
+			$tools->on_import_post_meta( $product_id, Converter::META_CONVERTED_TO, '900001' );
+		}
+
+		$tools->on_import_post( $target, $unrelated, [ 'post_type' => 'product' ] );
+		$tools->on_import_post( $group->get_id(), 900001, [ 'post_type' => 'wcboost_lv_group' ] );
+		$tools->on_import_end();
+
+		$this->assertSame( $target, (int) get_post_meta( $parent, Converter::META_REDIRECT_TO, true ) );
+		$this->assertSame( $group->get_id(), (int) get_post_meta( $parent, Converter::META_CONVERTED_TO, true ) );
+		$this->assertSame( $unrelated, (int) get_post_meta( $local, Converter::META_REDIRECT_TO, true ) );
 	}
 }
